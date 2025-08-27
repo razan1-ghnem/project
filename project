@@ -1,0 +1,57 @@
+appts = []
+
+def addAppt():
+    name = input("Enter patient name: ")
+    date = input("Enter appt date (e.g., 2025-08-28): ")
+    time = input("Enter appt time (e.g., 14:30): ")
+    appt = {"name": name, "date": date, "time": time}
+    appts.append(appt)
+    print("Appt added successfully!\n")
+
+def showAppts():
+    if not appts:
+        print("No appts found.\n")
+        return
+    print("\n--- Appt List ---")
+    for i, a in enumerate(appts, start=1):
+        print(f"{i}. Patient: {a['name']}, Date: {a['date']}, Time: {a['time']}")
+    print()
+
+def deleteAppt():
+    if not appts:
+        print("No appts to delete.\n")
+        return
+    showAppts()
+    try:
+        choice = int(input("Enter appt number to delete: "))
+        if 1 <= choice <= len(appts):
+            deleted = appts.pop(choice - 1)
+            print(f"Deleted appt of patient: {deleted['name']}.\n")
+        else:
+            print("Invalid number!\n")
+    except ValueError:
+        print("Please enter a valid number.\n")
+
+def mainMenu():
+    while True:
+        print("===== Appt Management System =====")
+        print("1. Add new appt")
+        print("2. Show all appts")
+        print("3. Delete an appt")
+        print("4. Exit")
+        
+        choice = input("Choose option (1-4): ")
+
+        if choice == "1":
+            addAppt()
+        elif choice == "2":
+            showAppts()
+        elif choice == "3":
+            deleteAppt()
+        elif choice == "4":
+            print("Program ended. Goodbye!")
+            break
+        else:
+            print("Invalid choice, try again.\n")
+
+mainMenu()
